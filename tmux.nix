@@ -21,6 +21,12 @@
           set -g window-status-separator ""
         '';
       }
+      {
+        plugin = pkgs.tmuxPlugins.resurrect;
+        extraConfig = ''
+          set -g @resurrect-capture-pane-contents 'on'
+        '';
+      }
     ];
 
     extraConfig = ''
@@ -61,6 +67,12 @@
 
       set -g status-right-length 100
       set -g status-right "#[fg=#{@thm_fg},bg=#{@thm_surface_0}] #{pane_current_command} #[fg=#{@thm_crust},bg=#{@thm_blue}]  #[fg=#{@thm_blue},bg=default]"
+
+      # session persistence: continuum must load after status-right is set,
+      # because it hooks its autosave into status-right
+      set -g @continuum-restore 'on'
+      set -g @continuum-save-interval '15'
+      run-shell ${pkgs.tmuxPlugins.continuum}/share/tmux-plugins/continuum/continuum.tmux
     '';
   };
 }
