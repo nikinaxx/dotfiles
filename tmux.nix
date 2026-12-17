@@ -66,7 +66,7 @@
       set -g status-left-length 50
 
       set -g status-right-length 100
-      set -g status-right "#[fg=#{@thm_fg},bg=#{@thm_surface_0}] #{pane_current_command} #[fg=#{@thm_crust},bg=#{@thm_blue}]  #[fg=#{@thm_blue},bg=default]"
+      set -g status-right "#{P:#[fg=#{@thm_crust}]#[bg=#{?pane_active,#{@thm_blue},#{@thm_overlay_2}}] #{pane_index} #[fg=#{@thm_fg}]#[bg=#{?pane_active,#{@thm_surface_1},#{@thm_surface_0}}] #{pane_current_command} }#[fg=#{@thm_crust},bg=#{@thm_blue}]  #[fg=#{@thm_blue},bg=default]"
 
       # session persistence: continuum must load after status-right is set,
       # because it hooks its autosave into status-right
