@@ -26,7 +26,7 @@ export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/ssh-agent.socket"
 # Append once, so nested shells don't keep growing PATH
 case ":$PATH:" in
     *":$HOME/.local/bin:"*) ;;
-    *) PATH="$PATH:$HOME/.cargo/bin:$HOME/.local/bin" ;;
+    *) PATH="$PATH:$HOME/.cargo/bin:$HOME/.local/bin:$HOME/.local/stm32cube/bin" ;;
 esac
 export PATH
 
